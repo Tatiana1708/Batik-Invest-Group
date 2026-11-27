@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: batik-invest-db
+    environment:
+      # Surchargeables : POSTGRES_DB / POSTGRES_USER / POSTGRES_PASSWORD
+      POSTGRES_DB: ${POSTGRES_DB:-batik_invest}
+      POSTGRES_USER: ${POSTGRES_USER:-batik}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-batik}
+    ports:
+      # Port hote surchargeable : POSTGRES_PORT=5432 docker compose up -d db
+      - "${POSTGRES_PORT:-5402}:5432"
+    volumes:
+      - batik-invest-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-batik} -d ${POSTGRES_DB:-batik_invest}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  batik-invest-pgdata:

@@ -1,0 +1,28 @@
+# Profil de developpement local : PostgreSQL persistant (docker compose up -d db),
+# donnees de demonstration chargees au demarrage.
+server:
+  # Port attendu par le frontend local (frontend/src/lib/api.ts).
+  port: ${SERVER_PORT:8083}
+
+spring:
+  datasource:
+    # Base persistante : les comptes et donnees survivent aux redemarrages.
+    # Memes variables que docker-compose : un seul endroit a changer.
+    url: ${DB_URL:jdbc:postgresql://localhost:5400/batik_invest}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # Memes migrations versionnees que la production, appliquees a PostgreSQL.
+      ddl-auto: validate
+
+app:
+  seed:
+    # Active par defaut en dev : les comptes sont recrees si la base est vide.
+    enabled: ${SEED_ENABLED:true}
+
+logging:
+  level:
+    org.flywaydb: INFO
+    org.hibernate.SQL: INFO

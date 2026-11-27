@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #06121d;
+  --color-navy-900: #0a1a29;
+  --color-navy-850: #0d2135;
+  --color-navy-800: #112a41;
+  --color-navy-700: #1a3a55;
+  --color-gold-500: #e3a13c;
+  --color-gold-400: #f0b455;
+  --color-gold-300: #f7cd8b;
+  --color-steel-50: #f4f7fa;
+  --color-steel-200: #d3dee8;
+  --color-steel-400: #9db0c2;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+:root {
+  --navy-950: #06121d;
+  --navy-900: #0a1a29;
+  --navy-850: #0d2135;
+  --navy-800: #112a41;
+  --gold: #e3a13c;
+  --gold-light: #f0b455;
+  --gold-pale: #f7cd8b;
+  --steel-50: #f4f7fa;
+  --steel-200: #d3dee8;
+  --steel-400: #9db0c2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--navy-950);
+  color: var(--steel-200);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(227, 161, 60, 0.12), transparent 60%),
+    radial-gradient(700px 500px at 0% 10%, rgba(26, 58, 85, 0.55), transparent 65%);
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--navy-950);
+}
+
+.shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--steel-50);
+  letter-spacing: -0.02em;
+}
+
+.display {
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.72rem 1.45rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #f3bb63, #dd9c36);
+  color: #0a1a29;
+  box-shadow: 0 14px 30px -18px rgba(227, 161, 60, 0.9);
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--steel-200);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold-pale);
+}
+
+.btn-ghost {
+  color: var(--steel-400);
+  padding: 0.4rem 0.7rem;
+}
+
+.btn-ghost:hover {
+  color: var(--gold-light);
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(17, 42, 65, 0.86), rgba(10, 26, 41, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+.card-flat {
+  background: rgba(10, 26, 41, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0.9rem;
+}
+
+.hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 18, 29, 0.72);
+  padding: 0.62rem 0.8rem;
+  color: var(--steel-50);
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, outline-color 0.15s ease;
+}
+
+.input::placeholder {
+  color: rgba(157, 176, 194, 0.65);
+}
+
+.input:focus {
+  outline: 2px solid rgba(227, 161, 60, 0.35);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+select.input option {
+  background: #0a1a29;
+  color: var(--steel-50);
+}
+
+textarea.input {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--steel-400);
+  margin-bottom: 0.4rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--steel-200);
+  background: rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+.badge-gold {
+  color: #1a1204;
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.badge-green {
+  color: #9ff0c4;
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.badge-red {
+  color: #ffb4ae;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.badge-blue {
+  color: #a9d2ff;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.table-base {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table-base th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--steel-400);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+.table-base td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  vertical-align: middle;
+}
+
+.table-base tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.link-gold {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.link-gold:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose-dark p {
+  color: var(--steel-200);
+  line-height: 1.75;
+}
+
+.field-error {
+  color: #ffb4ae;
+  font-size: 0.78rem;
+  margin-top: 0.35rem;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 0.6rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

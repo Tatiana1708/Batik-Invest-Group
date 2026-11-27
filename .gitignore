@@ -1,0 +1,29 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local
+
+# Stockage local des pieces jointes
+backend/storage/
+
+# Environnements et secrets
+.env
+.env.local
+.env.*.local
+
+# Systeme / editeurs
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.log
+
+# Cache npm local du projet
+frontend/.npm-cache/
