@@ -4,9 +4,9 @@ import { SectionHeading } from "@/components/SectionHeading";
 export const metadata = { title: "Contact" };
 
 const channels = [
-  { label: "Téléphone", value: "+237 651 611 996", href: "tel:+237690000000", note: "Lun–Sam, 8h–18h" },
-  { label: "WhatsApp", value: "+237 656 510 673", href: "https://wa.me/237690000000", note: "Réponse rapide en journée" },
-  { label: "Email", value: "contact@batikinvest.cm", href: "mailto:contact@batikinvest.cm", note: "Réponse sous 24h ouvrées" },
+  { label: "Téléphone", value: "+237 673 458 704", href: "tel:+237673458704", note: "Lun–Sam, 8h–18h" },
+  { label: "WhatsApp", value: "+237 656 510 673", href: "https://wa.me/237656510673", note: "Réponse rapide en journée" },
+  { label: "Email", value: "jmbatik07@gmail.com", href: "mailto:jmbatik07@gmail.com", note: "Réponse sous 24h ouvrées" },
 ];
 
 export default function ContactPage() {

@@ -47,10 +47,10 @@ export function SiteFooter() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-steel-50">Contact</p>
           <ul className="mt-4 space-y-2 text-sm text-steel-400">
             <li>Douala, Cameroun</li>
-            <li><a className="hover:text-gold-300" href="tel:+237690000000"> +237 656 510 673</a></li>
-            <li><a className="hover:text-gold-300" href="tel:+237690000000"> +237 651 611 996</a></li>
-            <li><a className="hover:text-gold-300" href="mailto:contact@batikinvest.cm">contact@batikinvest.cm</a></li>
-//             <li>Lun–Sam, 8h–18h</li>
+            <li><a className="hover:text-gold-300" href="tel:+237656510673"> +237 656 510 673</a></li>
+            <li><a className="hover:text-gold-300" href="tel:+237673458704"> +237 673 458 704</a></li>
+            <li><a className="hover:text-gold-300" href="mailto:jmbatik07@gmail.com">jmbatik07@gmail.com</a></li>
+             <li>Lun–Sam, 8h–18h</li>
           </ul>
         </div>
       </div>
