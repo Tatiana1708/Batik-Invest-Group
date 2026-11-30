@@ -2,7 +2,8 @@
 # donnees de demonstration chargees au demarrage.
 server:
   # Port attendu par le frontend local (frontend/src/lib/api.ts).
-  port: ${SERVER_PORT:8083}
+  port: ${PORT:8080}
+  address: 0.0.0.0
 
 spring:
   datasource:
