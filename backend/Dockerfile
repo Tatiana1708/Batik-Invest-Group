@@ -1,29 +1,29 @@
 # ==========================================
-# Étape 1 : Build (compilation avec Maven)
+# Étape 1 : Build
 # ==========================================
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 
-# Copier d'abord le pom.xml pour profiter du cache Docker des dépendances
 COPY pom.xml .
 RUN mvn dependency:go-offline -B
 
-# Copier le reste du code source et compiler
 COPY src ./src
 RUN mvn clean package -DskipTests
 
+# Vérification : le JAR doit exister, sinon le build échoue ici
+RUN ls -l /app/target/batik-invest-api-1.0.0.jar
+
 # ==========================================
-# Étape 2 : Runtime (image légère JRE)
+# Étape 2 : Runtime
 # ==========================================
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-# Copier le JAR généré depuis l'étape de build
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=build /app/target/batik-invest-api-1.0.0.jar app.jar
 
-# Render injecte la variable PORT ; Spring Boot doit l'utiliser
+# Vérification : le JAR doit être présent dans l'image finale
+RUN ls -l /app/app.jar
+
 ENV PORT=8080
 EXPOSE 8080
-
-# Démarrer l'application
 ENTRYPOINT ["java", "-jar", "/app.jar"]
