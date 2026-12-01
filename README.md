@@ -94,3 +94,11 @@ Les tests utilisent H2 en mode PostgreSQL (seed désactivé).
 ## Stockage
 
 Les pièces jointes sont écrites dans `backend/storage/attachments/` (ignoré par git). Le schéma est géré par Flyway (`backend/src/main/resources/db/migration`), Hibernate est en `ddl-auto: validate`.
+
+> **Note — migration `V2` retirée.** Les fiches de prestations sont désormais maintenues depuis le back-office (`PUT /api/admin/services`) et la migration `V2__update_service_offers_copy.sql` a été supprimée du dépôt. Sur une base où elle a déjà été appliquée (recette, production), il faut supprimer sa ligne dans `flyway_schema_history`, sinon Flyway bloque au démarrage (« Detected applied migration not resolved locally ») :
+>
+> ```sql
+> delete from flyway_schema_history where version = '2';
+> ```
+>
+> Cette suppression ne touche pas aux données : le contenu des fiches reste en base.
