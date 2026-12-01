@@ -126,43 +126,76 @@ public class DataSeeder implements CommandLineRunner {
 
     private ServiceOffer seedServices() {
         List<ServiceOffer> offers = new ArrayList<>();
-        offers.add(service("electricite", ServiceCategory.ELECTRICITE, "Installation et depannage electrique",
-                "Installations conformes, depannages rapides et mise en securite de vos batiments.",
-                "Nos electriciens qualifies interviennent sur les installations domestiques, tertiaires et "
-                        + "industrielles : etude, cablage, tableaux, eclairage, groupes electrogenes et "
-                        + "depannage d'urgence. Chaque intervention est suivie d'un compte rendu et d'une "
-                        + "verification de securite.",
-                "Mise en conformite et securisation\nDepannage rapide 7j/7\nMateriel certifie\nRapport d'intervention",
+        offers.add(service("electricite", ServiceCategory.ELECTRICITE, "Électricité bâtiment",
+                "Étude, conception, installation et sécurisation des réseaux électriques : éclairage, "
+                        + "prises, climatisation, équipements et protections.",
+                "L'électricité est au cœur de tout bâtiment moderne. Nous étudions les projets "
+                        + "d'installation électrique, concevons, installons et sécurisons l'ensemble des "
+                        + "réseaux qui alimentent un bâtiment en énergie : éclairage, prises, climatisation, "
+                        + "équipements et systèmes de protection.\n"
+                        + "Nous intervenons de la conception à la réalisation.\n"
+                        + "Notre objectif : des installations électriques fiables, esthétiques, économiques "
+                        + "et conformes aux normes en vigueur.",
+                "Étude et conception des installations électriques\n"
+                        + "Réalisation des plans d'implantation\n"
+                        + "Plans unifilaires et multifilaires\n"
+                        + "Installation des équipements électriques\n"
+                        + "Domotique, éclairage intelligent et énergies renouvelables\n"
+                        + "Mise aux normes, sécurité et maintenance\n"
+                        + "Piquets et prises de terre (maisons, immeubles, grandes surfaces)",
                 "Douala, Yaounde et environs\nDeplacements province sur etude",
                 "Garantie 12 mois sur la main d'oeuvre.",
                 "Devis obligatoire avant intervention. Delai de paiement selon convention.",
                 "/images/services/electricite.jpg", 1));
-        offers.add(service("sanitaire", ServiceCategory.SANITAIRE, "Plomberie et sanitaire",
-                "Conception, installation et entretien de vos reseaux d'eau et equipements sanitaires.",
-                "De la salle de bain complete a la reparation d'une fuite, nous prenons en charge la plomberie "
-                        + "courante et les installations neuves : alimentation en eau, evacuation, chauffe-eau, "
-                        + "pompes et traitement de l'eau.",
-                "Recherche de fuite sans casse\nInstallation complete de salle de bain\nEntretien preventif\nIntervention propre",
+        offers.add(service("sanitaire", ServiceCategory.SANITAIRE, "Installation sanitaire",
+                "Réseaux d'alimentation en eau et d'évacuation : des installations propres, bien pensées "
+                        + "et durables pour un confort quotidien.",
+                "L'installation sanitaire consiste à mettre en place l'ensemble des réseaux d'alimentation "
+                        + "en eau et d'évacuation dans un bâtiment, pour garantir confort, hygiène et "
+                        + "durabilité.\n"
+                        + "Des installations propres, bien pensées et durables, pour un confort quotidien "
+                        + "sans souci.",
+                "Étude et conception des réseaux sanitaires\n"
+                        + "Alimentation en eau froide et en eau chaude\n"
+                        + "Équipements sanitaires : WC, lavabos, douches, baignoires, éviers\n"
+                        + "Évacuation des eaux usées et des eaux vannes\n"
+                        + "Chauffe-eau, surpresseurs et réservoirs\n"
+                        + "Dépannage, entretien et mise aux normes",
                 "Douala et peripherie\nYaounde sur planification",
                 "Garantie 6 mois sur les installations realisees.",
                 "Le cout des materiaux est valide avec le client avant commande.",
                 "/images/services/sanitaire.jpg", 2));
-        offers.add(service("jardinage", ServiceCategory.JARDINAGE, "Jardinage et espaces verts",
-                "Creation et entretien d'espaces verts durables, adaptes au climat camerounais.",
-                "Nous concevons, plantons et entretenons vos jardins : pelouses, haies, massifs, arrosage "
-                        + "automatique et elagage. Nos equipes travaillent avec des essences locales resistantes "
-                        + "et un plan d'entretien saisonnier.",
-                "Etude paysagere personnalisee\nEntretien mensuel ou ponctuel\nEssences locales\nGestion des dechets verts",
+        offers.add(service("jardinage", ServiceCategory.JARDINAGE, "Jardinage et entretien des espaces verts",
+                "Création et entretien de jardins et espaces extérieurs : un cadre de vie agréable, "
+                        + "sain et valorisant.",
+                "Un espace vert bien entretenu, c'est un cadre de vie agréable, sain et valorisant. Nous nous "
+                        + "occupons de la création et de l'entretien de vos jardins et espaces extérieurs.\n"
+                        + "Votre espace reste toujours propre, vert et accueillant, sans que vous ayez à vous "
+                        + "en soucier.",
+                "Création et aménagement de jardins\n"
+                        + "Tonte de pelouse, taille des haies et arbustes\n"
+                        + "Plantation de fleurs, arbres et plantes décoratives\n"
+                        + "Nettoyage et désherbage des espaces verts\n"
+                        + "Entretien régulier des villas, entreprises, hôtels et espaces publics\n"
+                        + "Arrosage, fertilisation et traitement des plantes",
                 "Douala, Yaounde, Kribi",
                 "Reprise des plantations pendant 1 mois.",
                 "Contrat d'entretien recommande pour les grands espaces.",
                 "/images/services/jardinage.jpg", 3));
-        offers.add(service("peinture", ServiceCategory.PEINTURE, "Peinture et finitions",
-                "Preparation des supports, peinture interieure et exterieure, finitions decoratives.",
-                "Nos peintres preparent soigneusement les surfaces, protegent vos biens et appliquent des "
-                        + "produits adaptes a chaque piece : interieur, facade, boiseries et finitions "
-                        + "decoratives. Chantier livre propre, dans les delais convenus.",
-                "Conseil couleurs et materiaux\nProtection complete du mobilier\nFinitions soignees\nChantier nettoye",
+        offers.add(service("peinture", ServiceCategory.PEINTURE, "Peinture en bâtiment",
+                "Peinture intérieure et extérieure, ravalement de façades et finitions décoratives : "
+                        + "protéger les surfaces et valoriser votre espace.",
+                "La peinture est la touche finale qui donne vie et caractère à un bâtiment, à une maison. "
+                        + "Elle protège les surfaces tout en apportant esthétique, propreté et valeur à votre "
+                        + "espace.\n"
+                        + "Un travail soigné, propre et fini dans les délais, pour un résultat qui valorise "
+                        + "votre bâtiment.",
+                "Peinture intérieure des maisons, appartements, bureaux et grandes surfaces\n"
+                        + "Peinture extérieure et ravalement de façades\n"
+                        + "Préparation des supports : enduit, ponçage, traitement anti-humidité\n"
+                        + "Peinture décorative, effets spéciaux et revêtements muraux\n"
+                        + "Entrepôts, centres commerciaux, écoles, hôpitaux\n"
+                        + "Peintures de qualité, durables et adaptées à chaque surface",
                 "Douala et environs",
                 "Garantie 6 mois sur les travaux de peinture.",
                 "Le delai depend de la surface et des conditions meteorologiques.",

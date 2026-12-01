@@ -21,8 +21,28 @@ export default async function RentalPage() {
       <SectionHeading
         eyebrow="Location"
         title="La bonne voiture, au bon moment"
-        description="Berlines, SUV et minibus disponibles à la journée, à la semaine ou au mois. Avec ou sans chauffeur, assurance et entretien inclus selon contrat."
+        description="Pour vos déplacements professionnels ou personnels, nous mettons à votre disposition des véhicules fiables, confortables et bien entretenus."
       />
+
+      <ul className="mt-6 grid gap-2 text-sm text-steel-200 sm:grid-cols-2">
+        {[
+          "Location de véhicules avec ou sans chauffeur",
+          "Mariages, événements, voyages et missions de service",
+          "Véhicules climatisés, propres et régulièrement entretenus",
+          "Tarifs flexibles : à l'heure, à la journée ou au mois",
+          "Service ponctuel, discret et sécurisé",
+        ].map((item) => (
+          <li key={item} className="flex items-start gap-3">
+            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-500/15 text-[0.65rem] text-gold-300">
+              ✓
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm font-semibold text-gold-300">
+        Roulez en toute tranquillité, nous nous occupons du reste.
+      </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
