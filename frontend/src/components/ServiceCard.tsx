@@ -23,7 +23,7 @@ export function ServiceCard({ service }: { service: ServiceDto }) {
         <h3 className="text-lg font-bold text-steel-50">{service.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-steel-400">{service.shortDescription}</p>
         <span className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-gold-400">
-          Découvrir la prestation →
+          Découvrir →
         </span>
       </div>
     </Link>
