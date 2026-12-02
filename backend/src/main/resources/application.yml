@@ -42,7 +42,7 @@ app:
   currency: XAF
   timezone: Africa/Douala
   cors:
-    allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001, https://batik-invest-group.onrender.com}
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001, https://batik-invest-group-front.onrender.com, https://batik-invest-group.onrender.com}
   jwt:
     secret: ${JWT_SECRET:change-me-in-production-batik-invest-group-jwt-secret-key-2026}
     ttl-minutes: ${JWT_TTL_MINUTES:480}
